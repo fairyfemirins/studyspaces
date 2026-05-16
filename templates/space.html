@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1 class="mb-4">{{ space[1] }}</h1>
+    
+    <div class="card mb-4">
+        <div class="card-body">
+            <p class="card-text">{{ space[2] }}</p>
+            <p class="card-text"><strong>Address:</strong> {{ space[3] }}</p>
+            <p class="card-text"><strong>Amenities:</strong>
+                Wi-Fi: {{ space[6] }}/5,
+                Noise: {{ space[7] }}/5
+                {% if space[8] %}, Power Outlets{% endif %}
+            </p>
+        </div>
+    </div>
+    
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5>Reviews</h5>
+        </div>
+        <div class="card-body">
+            {% for review in reviews %}
+                <div class="mb-3">
+                    <h6>Rating: {{ review[3] }}/5</h6>
+                    <p>{{ review[4] }}</p>
+                </div>
+            {% endfor %}
+            
+            {% if current_user.is_authenticated %}
+                <form method="POST" action="/add_review/{{ space[0] }}">
+                    <div class="mb-3">
+                        <label for="rating" class="form-label">Rating</label>
+                        <select class="form-select" id="rating" name="rating" required>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="comment" class="form-label">Comment</label>
+                        <textarea class="form-control" id="comment" name="comment" rows="3" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Review</button>
+                </form>
+            {% endif %}
+        </div>
+    </div>
+    
+    <a href="/" class="btn btn-secondary">Back to Spaces</a>
+{% endblock %}

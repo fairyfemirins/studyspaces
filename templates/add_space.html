@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1 class="mb-4">Add a Study Space</h1>
+    
+    <form method="POST">
+        <div class="mb-3">
+            <label for="name" class="form-label">Name</label>
+            <input type="text" class="form-control" id="name" name="name" required>
+        </div>
+        <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <textarea class="form-control" id="description" name="description" rows="3" required></textarea>
+        </div>
+        <div class="mb-3">
+            <label for="address" class="form-label">Address</label>
+            <input type="text" class="form-control" id="address" name="address" required>
+        </div>
+        <div class="mb-3">
+            <label for="latitude" class="form-label">Latitude</label>
+            <input type="text" class="form-control" id="latitude" name="latitude" required>
+        </div>
+        <div class="mb-3">
+            <label for="longitude" class="form-label">Longitude</label>
+            <input type="text" class="form-control" id="longitude" name="longitude" required>
+        </div>
+        <div class="mb-3">
+            <label for="wifi_quality" class="form-label">Wi-Fi Quality (1-5)</label>
+            <select class="form-select" id="wifi_quality" name="wifi_quality" required>
+                <option value="1">1 - Poor</option>
+                <option value="2">2 - Fair</option>
+                <option value="3">3 - Good</option>
+                <option value="4">4 - Very Good</option>
+                <option value="5">5 - Excellent</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="noise_level" class="form-label">Noise Level (1-5)</label>
+            <select class="form-select" id="noise_level" name="noise_level" required>
+                <option value="1">1 - Very Quiet</option>
+                <option value="2">2 - Quiet</option>
+                <option value="3">3 - Moderate</option>
+                <option value="4">4 - Loud</option>
+                <option value="5">5 - Very Loud</option>
+            </select>
+        </div>
+        <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input" id="power_outlets" name="power_outlets">
+            <label class="form-check-label" for="power_outlets">Power Outlets</label>
+        </div>
+        <button type="submit" class="btn btn-primary">Add Space</button>
+    </form>
+{% endblock %}
